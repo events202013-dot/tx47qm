@@ -86,7 +86,7 @@ function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i
 /* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
 let site=0;
 function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length,card=site===0;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').innerHTML=ok?(card?`<span>${esc(T.scanCard)}</span><b><em>${DRINK}${WHEEL}</em>${esc(T.cardReward)}</b><i>(${esc(T.stock)})</i>`:esc(T.scan)):esc(T.noqr);$('#qt2').textContent=ok?T.scanTo:'';
- $('#yt').innerHTML=esc(T.yuu).replace(/\b10\b/,'<b>10</b>').replace('{yuu}','<img src="yuu.png" alt="Yuu">');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU,QL));if(!ok)return;
+ $('#yt').innerHTML=esc(T.yuu).replace(/\b10\b/,'<b>10</b>').replace('{yuu}','<img src="yuu.png" alt="Yuu">');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU,'yuu.png'));if(!ok)return;
  const b=s[site]||s[0];$('#code').innerHTML=card?'<img src="ecard-qr.png" alt="QR code: go.gov.sg/onecomm2026-ecard">':qrSVG(b+'#map-'+lang,QL);$('#code2').innerHTML=qrSVG(b+'#'+(open||'map')+'-'+lang,QL)}
 const QL='qrlogo.png';
 const DRINK=`<svg class="gp" viewBox="0 0 64 96" aria-hidden="true"><g stroke="#3B1046" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M40,4L46,2L50,20" fill="none"/><path d="M14,22Q14,16 20,16H44Q50,16 50,22V86Q50,92 44,92H20Q14,92 14,86Z" fill="#FFF3D6"/><path d="M14,38H50V72H14Z" fill="#2E9C5A"/><circle cx="32" cy="55" r="10" fill="#FFD35C"/><path d="M27,55Q32,48 37,55Q32,62 27,55Z" fill="#E5286B" stroke-width="2"/><path d="M20,24H44" stroke-width="2.4"/></g></svg>`;
