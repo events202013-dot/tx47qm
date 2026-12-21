@@ -19,8 +19,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #qt{font:700 34px/1.12 MapCond,MapCondSC,sans-serif}#qt span,#qt b,#qt i{display:block}#qt b{margin-top:.25em;font-size:.86em;line-height:1.08;color:#C8174F}#qt em{display:flex;gap:6px;margin-bottom:2px}#qt em svg{height:1.6em;width:auto}#qt i{font-style:normal;font-size:.6em;margin-top:.15em;color:#5E3A6E}
 #logo{position:absolute;left:22px;top:60px;width:336px}
 #dates{position:absolute;left:22px;top:294px;width:336px;text-align:center;font:400 23px/1 MapDisplay,serif;white-space:nowrap;color:#E0217A;-webkit-text-stroke:6px #fff;paint-order:stroke fill;letter-spacing:.5px}
-#yuu{position:absolute;left:372px;top:208px;width:320px;height:136px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:4px 10px 4px 4px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 var(--plum)}
-#ycode{width:118px;height:118px;flex:none}#ycode svg,#code img{display:block;width:100%;height:100%}
+#yuu{position:absolute;left:372px;top:146px;width:320px;height:198px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:4px 10px 4px 4px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 var(--plum)}
+#ycode{width:164px;height:164px;flex:none}#ycode svg,#code img{display:block;width:100%;height:100%}
 #yt{flex:1;min-width:0;white-space:pre-line;text-align:center;font:700 30px/1.1 MapCond,MapCondSC,sans-serif}#yt b{font-size:1.7em;line-height:1;color:#1F6FD6;vertical-align:middle}#yt img{height:1.35em;vertical-align:middle;margin-left:6px;border-radius:5px}.ta #yt{line-height:1.2}
 #wrap{position:absolute;inset:0}
 #map{display:block;width:1920px;height:1080px;overflow:visible}
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <script src="settings.js"></script><script src="words.js"></script><script src="qr.js"></script><script src="map.js"></script>
 <script>
 function paint(){const T=SCREEN[lang];document.documentElement.lang=htmlLang(lang);document.body.className=lang+(open?' open':'');
- $('#title').textContent=T.title;$('#hint span').textContent=T.hint;
+ $('#title').textContent=T.title.replace(/\n/g,lang==='zh'?'':' ');$('#hint span').textContent=T.hint;
  document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});$('#ai').textContent=T.ai;
  drawMap(); if(open) fill(); qr(); fitAll(); needFonts()}
 const kx=()=>Math.min(innerWidth/1920,innerHeight/1080);
@@ -108,7 +108,7 @@ $('#back').onclick=()=>{const p=open;home();$('#b-'+p).focus({preventScroll:true
 $('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 /* HTML text that must stay inside its box */
 function fitBox(el,max,size,axis){let z=size;el.style.fontSize=z+'px';while(z>15&&(axis==='h'?el.scrollHeight>max||el.scrollWidth>el.clientWidth:el.scrollWidth>max)){z-=1;el.style.fontSize=z+'px'}}
-function fitAll(){fitBox($('#title'),216,lang==='zh'?64:68);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,lang==='ta'?26:30,'h');fitBox($('#yt'),124,30,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
+function fitAll(){fitBox($('#title'),318,lang==='zh'?62:62);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,lang==='ta'?26:30,'h');fitBox($('#yt'),184,34,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
 afterFonts=()=>{fitAll();if(open)fill()};
 addEventListener('keydown',e=>{document.body.classList.add('keys');const a=document.activeElement;
  if((e.key==='Enter'||e.key===' ')&&a.classList.contains('booth')){e.preventDefault();a.dataset.id===open?home():show(a.dataset.id)}
