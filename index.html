@@ -15,8 +15,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #hint{position:absolute;left:110px;bottom:20px;width:536px;height:78px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;background:#FFD35C;border:5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--plum);font:700 33px/1 MapCond,MapCondSC,sans-serif;white-space:nowrap}
 #hint svg{width:46px;height:58px;flex:none;overflow:visible}
 #qr{position:absolute;left:1462px;top:14px;width:434px;height:214px;display:flex;align-items:center;gap:16px;padding:6px 16px 6px 6px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 8px 0 var(--plum)}
-#code{width:192px;height:192px;flex:none}#code svg,#code2 svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
-#qt{font:700 34px/1.12 MapCond,MapCondSC,sans-serif}
+#code{width:184px;height:184px;flex:none}#code svg,#code2 svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
+#qt{font:700 34px/1.12 MapCond,MapCondSC,sans-serif}#qt span,#qt b,#qt i{display:block}#qt b{margin-top:.25em;font-size:.86em;line-height:1.08;color:#C8174F}#qt em{display:flex;gap:6px;margin-bottom:2px}#qt em svg{height:1.6em;width:auto}#qt i{font-style:normal;font-size:.6em;margin-top:.15em;color:#5E3A6E}
 #logo{position:absolute;left:22px;top:60px;width:336px}
 #dates{position:absolute;left:22px;top:294px;width:336px;text-align:center;font:400 23px/1 MapDisplay,serif;white-space:nowrap;color:#E0217A;-webkit-text-stroke:6px #fff;paint-order:stroke fill;letter-spacing:.5px}
 #yuu{position:absolute;left:372px;top:208px;width:320px;height:136px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:4px 10px 4px 4px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 var(--plum)}
@@ -74,7 +74,7 @@ function paint(){const T=SCREEN[lang];document.documentElement.lang=htmlLang(lan
  document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});$('#ai').textContent=T.ai;
  drawMap(); if(open) fill(); qr(); fitAll(); needFonts()}
 const kx=()=>Math.min(innerWidth/1920,innerHeight/1080);
-const LOW=['redeem','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
+const LOW=['redeem','wishing']; // booths along the top: their pop-up opens at the bottom
 function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i[0];
  const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,info:1.8,inforeg:1.42,courses:1.5,jenga:1.75,obstacle:1.55,gallery:.86,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.65,glitter:1.75,quest:1.7,ketupat:1.95,wc:1.9}[k]||1.6,by={foosball:228,wishcard:262,gallery:228,wc:280,glitter:286,quest:284,badge:276}[k]||292;
  $('#pic').style.background=m.c?m.c[4]:m.s[3];$('#pic').innerHTML=`<svg viewBox="0 0 232 382" aria-hidden="true"><g transform="translate(116 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
@@ -85,9 +85,14 @@ function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i
  p.style.transformOrigin=`${m.i[1]-(low?256:768)}px ${m.i[2]-(low?510:12)}px`}
 /* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
 let site=0;
-function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length,card=site===0;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?(card?T.scanCard:T.scan):T.noqr;$('#qt2').textContent=ok?T.scanTo:'';
- $('#yt').innerHTML=esc(T.yuu).replace(/\b10\b/,'<b>10</b>').replace('{yuu}','<img src="yuu.png" alt="Yuu">');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU));if(!ok)return;
- const b=s[site]||s[0];$('#code').innerHTML=card?'<img src="ecard-qr.png" alt="QR code: go.gov.sg/onecomm2026-ecard">':qrSVG(b+'#map-'+lang);$('#code2').innerHTML=qrSVG(b+'#'+(open||'map')+'-'+lang)}
+function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length,card=site===0;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').innerHTML=ok?(card?`<span>${esc(T.scanCard)}</span><b><em>${DRINK}${WHEEL}</em>${esc(T.cardReward)}</b><i>(${esc(T.stock)})</i>`:esc(T.scan)):esc(T.noqr);$('#qt2').textContent=ok?T.scanTo:'';
+ $('#yt').innerHTML=esc(T.yuu).replace(/\b10\b/,'<b>10</b>').replace('{yuu}','<img src="yuu.png" alt="Yuu">');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU,QL));if(!ok)return;
+ const b=s[site]||s[0];$('#code').innerHTML=card?'<img src="ecard-qr.png" alt="QR code: go.gov.sg/onecomm2026-ecard">':qrSVG(b+'#map-'+lang,QL);$('#code2').innerHTML=qrSVG(b+'#'+(open||'map')+'-'+lang,QL)}
+const QL='qrlogo.png';
+const DRINK=`<svg class="gp" viewBox="0 0 64 96" aria-hidden="true"><g stroke="#3B1046" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M40,4L46,2L50,20" fill="none"/><path d="M14,22Q14,16 20,16H44Q50,16 50,22V86Q50,92 44,92H20Q14,92 14,86Z" fill="#FFF3D6"/><path d="M14,38H50V72H14Z" fill="#2E9C5A"/><circle cx="32" cy="55" r="10" fill="#FFD35C"/><path d="M27,55Q32,48 37,55Q32,62 27,55Z" fill="#E5286B" stroke-width="2"/><path d="M20,24H44" stroke-width="2.4"/></g></svg>`;
+const WHEEL=(()=>{const C=['#E5286B','#FFD35C','#2E9C5A','#7B3FE4','#E5286B','#FFD35C','#2E9C5A','#7B3FE4'],r=34;let p='';for(let i=0;i<8;i++){const a=(i*45-90)*Math.PI/180,b=((i+1)*45-90)*Math.PI/180;p+=`<path d="M0,0L${(r*Math.cos(a)).toFixed(1)},${(r*Math.sin(a)).toFixed(1)}A${r},${r} 0 0 1 ${(r*Math.cos(b)).toFixed(1)},${(r*Math.sin(b)).toFixed(1)}Z" fill="${C[i]}"/>`}
+ return`<svg class="gp" viewBox="-44 -46 88 100" aria-hidden="true"><g stroke="#3B1046" stroke-width="2.6" stroke-linejoin="round"><path d="M-10,30L-18,50H18L10,30Z" fill="#5A1A66"/><g class="spin">${p}</g><circle r="${r}" fill="none" stroke-width="3.4"/><circle r="6" fill="#FFFAF3"/><path d="M0,-30L-7,-44H7Z" fill="#FFFAF3"/></g></svg>`})();
+ // One Community, One Future logo in the middle of every QR code
 /* Yuu points (PAssion Cares) QR, from the user's paper stamp card */
 const YUU=(SETTINGS.yuuLink||'https://go.gov.sg/passion-onecomm2026').trim();let yuuQR='';
 const alive=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),8000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u+'ok.png?'+Date.now()});
@@ -103,7 +108,7 @@ $('#back').onclick=()=>{const p=open;home();$('#b-'+p).focus({preventScroll:true
 $('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 /* HTML text that must stay inside its box */
 function fitBox(el,max,size,axis){let z=size;el.style.fontSize=z+'px';while(z>15&&(axis==='h'?el.scrollHeight>max||el.scrollWidth>el.clientWidth:el.scrollWidth>max)){z-=1;el.style.fontSize=z+'px'}}
-function fitAll(){fitBox($('#title'),216,lang==='zh'?64:68);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,34,'h');fitBox($('#yt'),124,30,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
+function fitAll(){fitBox($('#title'),216,lang==='zh'?64:68);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,lang==='ta'?26:30,'h');fitBox($('#yt'),124,30,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
 afterFonts=()=>{fitAll();if(open)fill()};
 addEventListener('keydown',e=>{document.body.classList.add('keys');const a=document.activeElement;
  if((e.key==='Enter'||e.key===' ')&&a.classList.contains('booth')){e.preventDefault();a.dataset.id===open?home():show(a.dataset.id)}

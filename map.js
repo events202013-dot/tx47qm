@@ -55,31 +55,31 @@ roots:{tint:'#E1F6E5',mat:'#B4E6C0',band:'#1D7348'},
 wishes:{tint:'#DEF3FD',mat:'#AFE1F8',band:'#14639A'},
 bloom:{tint:'#F0E6FE',mat:'#D8C4F9',band:'#6531B4'}};
 const AREAS=[ // where each zone is on the floor, and where its sign hangs
-['heritage','M130,362H400V930H130Z',265,930],['heritage','M500,436H658V604H500Z',579,606],
-['roots','M500,668H940V888H500Z',720,888],['wishes','M938,270H1300V436H938Z',1119,437],
-['bloom','M734,106H884V590H668V436H734Z',776,591],['bloom','M1060,668H1638V888H1060Z',1349,888]];
-const ZW=[264,168,420,350,206,560]; // widest each zone sign may be
+['heritage','M130,362H400V930H130Z',265,930],['heritage','M500,668H616V888H500Z',558,888],
+['roots','M622,668H940V888H622Z',781,888],['wishes','M938,270H1300V436H938Z',1119,437],
+['bloom','M956,468H1330V640H956Z',1143,642],['bloom','M1060,668H1638V888H1060Z',1349,888]];
+const ZW=[264,112,312,350,370,560]; // widest each zone sign may be
 const PINK='#FBCBDB', A='heritage', R='roots', W='wishes', B='bloom';
 const MAP={
 courses:{c:[1664,452,126,190,PINK],i:['courses',1727,566,.84],l:[1727,604],t:[1778,462],f:19,w:120},
 register:{c:[1654,680,136,192,PINK],i:['inforeg',1718,788,.8],l:[1722,830],t:[1774,690],f:19,w:128},
 redeem:{c:[1450,276,240,146,PINK],i:['gift',1564,372,1.02],l:[1570,397],t:[1674,286]},
 toilet:{c:[510,358,212,48,'#2F5FB3'],i:['wc',552,405,.42],l:[632,383],t:[706,368],wc:1},
-panels:{z:A,c:[512,448,134,134],i:['gallery',579,506,.44],l:[579,543],t:[634,456],f:22,n:3},
+panels:{z:A,c:[508,680,100,192],i:['gallery',558,782,.36],l:[558,826],t:[594,690],f:20,n:3,w:96},
 castle:{z:A,c:[142,376,246,262],i:['castle',265,572,1.02],l:[265,600],t:[376,386]},
 jenga:{z:A,s:[330,790,64],i:['jenga',330,834,.84],l:[330,872],t:[378,736],f:25},
 five:{z:A,s:[200,790,64],i:['five',199,822,.84],l:[200,872],t:[152,736],f:25},
-badge:{z:R,c:[800,680,128,192],i:['badge',859,796,.84],l:[864,836],t:[914,690],f:24},
-glitter:{z:R,c:[512,680,128,192],i:['glitter',575,794,.84],l:[576,836],t:[626,690],f:24},
-ketupat:{z:R,c:[656,680,128,192],i:['ketupat',720,782,.8],l:[720,826],t:[770,690],f:24},
+badge:{z:R,c:[838,680,96,192],i:['badge',886,796,.7],l:[886,836],t:[922,690],f:21,w:96},
+glitter:{z:R,c:[630,680,96,192],i:['glitter',678,790,.72],l:[678,836],t:[714,690],f:21,w:96},
+ketupat:{z:R,c:[734,680,96,192],i:['ketupat',782,782,.72],l:[782,826],t:[818,690],f:21,w:96},
 wishing:{z:W,c:[950,284,338,130],i:['wishing',1088,357,.92],l:[1086,387],t:[1274,294],p:'wishcard'},
-obstacle:{z:B,c:[746,118,126,242],i:['obstacle',809,254,.9],l:[809,308],t:[858,128],f:24},
-soccer:{z:B,c:[680,448,192,124],i:['soccerwide',776,519,.6],l:[776,539],t:[858,456],p:'soccer',f:25,n:2},
+obstacle:{z:B,c:[1170,478,150,132],i:['obstacle',1245,540,.56],l:[1245,578],t:[1306,488],f:19,w:146},
+soccer:{z:B,c:[966,478,192,132],i:['soccerwide',1062,546,.56],l:[1062,580],t:[1144,488],p:'soccer',f:22,n:2},
 chess:{z:B,c:[1072,680,128,192],i:['chess',1135,782,.82],l:[1136,826],t:[1186,690],f:23},
 xiangqi:{z:B,c:[1214,680,128,192],i:['xiangqi',1278,782,.82],l:[1278,826],t:[1328,690],f:23},
 tree:{z:B,c:[1356,680,128,192],i:['quest',1419,792,.86],l:[1420,836],t:[1470,690],f:24},
 photo:{z:B,c:[1498,680,128,192],i:['photo',1561,796,.88],l:[1562,836],t:[1612,690],f:24},
-foosball:{c:[980,498,276,114,'#E9E1EF'],i:['foosball',1118,578,.86],l:[1118,595],t:[1240,508]}
+foosball:{c:[520,454,344,122,'#E9E1EF'],i:['foosball',692,538,.9],l:[692,556],t:[848,464]}
 };
 for(const m of Object.values(MAP)){if(m.z)(m.c||m.s).push(ZONE[m.z].mat)}
 /* groups used on the phone list and for "nearest to you" */
@@ -92,11 +92,11 @@ const LANGS=['en','zh','ms','ta'], htmlLang=l=>l==='zh'?'zh-Hans':l;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /* ---------- walking paths: points on the floor, and which ones connect ---------- */
 const HERE=[1560,612], Y=475, L=646;
-const N={here:HERE,r1:[1410,604],y1:[1410,Y],y2:[1470,449],hw:[1728,447],w0:[1118,Y],g1:[910,Y],g0:[910,L],h2:[1500,L],
+const N={here:HERE,r1:[1410,604],y1:[1410,Y],y2:[1470,449],hw:[1728,447],w0:[1118,458],g1:[910,Y],g0:[910,L],h2:[1500,L],
  c0:[450,L],c1:[450,500],ct:[450,384],h1:[330,L+16],h0:[200,L+16],fe:[1000,L],ex:[1000,710],ra:[1410,L],
- register:[1722,662],rg0:[1644,662],courses:[1648,546],redeem:[1570,447],toilet:[478,384],panels:[579,L-16],lpanels:[579,L],wishing:[1118,466],obstacle:[910,250],soccer:[776,626],foosball:[1118,486],castle:[414,500],five:[200,712],jenga:[330,712],
- glitter:[576,L+16],lglitter:[576,L],ketupat:[720,L+16],lketupat:[720,L],badge:[864,L+16],lbadge:[864,L],chess:[1136,L+16],lchess:[1136,L],xiangqi:[1278,L+16],lxiangqi:[1278,L],tree:[1420,L+16],ltree:[1420,L],photo:[1562,L+16],lphoto:[1562,L],s0:[776,L]};
-const E='here-r1 here-courses here-rg0 rg0-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-w0 w0-wishing w0-foosball w0-g1 g1-obstacle g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lglitter lglitter-lpanels lpanels-lketupat lketupat-s0 s0-soccer s0-lbadge lbadge-g0 g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
+ register:[1722,662],rg0:[1644,662],courses:[1648,546],redeem:[1570,447],toilet:[478,384],panels:[558,L+16],lpanels:[558,L],wishing:[1118,452],obstacle:[1245,462],soccer:[1062,462],foosball:[692,610],castle:[414,500],five:[200,712],jenga:[330,712],
+ glitter:[678,L+16],lglitter:[678,L],ketupat:[782,L+16],lketupat:[782,L],badge:[886,L+16],lbadge:[886,L],chess:[1136,L+16],lchess:[1136,L],xiangqi:[1278,L+16],lxiangqi:[1278,L],tree:[1420,L+16],ltree:[1420,L],photo:[1562,L+16],lphoto:[1562,L]};
+const E='here-r1 here-courses here-rg0 rg0-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-obstacle obstacle-w0 w0-wishing w0-soccer soccer-g1 g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lpanels lpanels-lglitter lglitter-lketupat lketupat-lbadge lbadge-g0 lglitter-foosball g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 /* does a straight line between two points cross a booth? */
 const blocked=(a,b)=>{for(let t=0;t<=1;t+=.04){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;for(const i of Object.keys(MAP)){const m=MAP[i];if(m.c?x>m.c[0]&&x<m.c[0]+m.c[2]&&y>m.c[1]&&y<m.c[1]+m.c[3]:dist([x,y],m.s)<m.s[2])return true}}return false};
@@ -195,8 +195,10 @@ function whenFonts(){const go=()=>{tags();afterFonts()};if(document.fonts){Promi
 /* ---------- QR codes ---------- */
 /* phone websites in order: Cloudflare (main), then GitHub (backup) */
 const siteBase=()=>[SETTINGS.mainSite,SETTINGS.backupSite,...(SETTINGS.phoneSites||[])].filter(u=>u&&u.trim()).map(u=>u.trim().replace(/^(?!https?:)/,'https://').replace(/[#?].*$/,'').replace(/\/*$/,'/'));
-function qrSVG(text){const q=qrcode(0,'M');q.addData(text,'Byte');q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x},${y}h1v1h-1z`;
- return`<svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="M-4,-4H${n+4}V${n+4}H-4Z" fill="#fff"/><path d="${d}" fill="#24082C"/></svg>`}
+/* logo: a picture (e.g. the One Community, One Future logo) in a white circle in the middle; uses the strongest error correction so the code still reads */
+function qrSVG(text,logo){const q=qrcode(0,logo?'H':'M');q.addData(text,'Byte');q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x},${y}h1v1h-1z`;
+ const c=n/2,r=n*.17,w=n*.31,lg=logo?`<circle cx="${c}" cy="${c}" r="${r}" fill="#fff"/><image href="${logo}" x="${c-w/2}" y="${c-w/3}" width="${w}" height="${w*2/3}" preserveAspectRatio="xMidYMid meet"/>`:'';
+ return`<svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="M-4,-4H${n+4}V${n+4}H-4Z" fill="#fff"/><path d="${d}" fill="#24082C"/>${lg}</svg>`}
 
 /* small lines for the cards: zone name, and who runs the booth */
 const zoneChip=i=>MAP[i].z?`<span class="chip" style="background:${ZONE[MAP[i].z].band}">${esc(SCREEN[lang].zones[MAP[i].z])}</span>`:'';
