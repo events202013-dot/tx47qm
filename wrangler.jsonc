@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare to publish these files as the TV event map (event-tv).
+  "name": "event-tv",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

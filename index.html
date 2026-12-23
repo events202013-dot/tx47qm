@@ -83,7 +83,7 @@ function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i
  const p=$('#pop'),low=LOW.includes(open);p.classList.toggle('low',low);p.classList.toggle('plain',!b.fact);/* make the words a little smaller if a long text does not fit */
  {const x=$('#tx');let f=1;do{x.style.setProperty('--k',f);f-=.04}while(f>.6&&[...x.children].reduce((h,e)=>h+(e.hidden?0:e.getBoundingClientRect().height+parseFloat(getComputedStyle(e).marginTop)*kx()+parseFloat(getComputedStyle(e).marginBottom)*kx()),0)>x.clientHeight*kx())}
  p.style.transformOrigin=`${m.i[1]-(low?256:768)}px ${m.i[2]-(low?510:12)}px`}
-/* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
+/* ---------- QR code: follows the booth on screen, and always points to the stamp card ---------- */
 let site=0;
 function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length,card=site===0;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').innerHTML=ok?(card?`<span>${esc(T.scanCard)}</span><b><em>${DRINK}${WHEEL}</em>${esc(T.cardReward)}</b><i>(${esc(T.stock)})</i>`:esc(T.scan)):esc(T.noqr);$('#qt2').textContent=ok?T.scanTo:'';
  $('#yt').innerHTML=esc(T.yuu).replace(/\b10\b/,'<b>10</b>').replace('{yuu}','<img src="yuu.png" alt="Yuu">');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU,'yuu.png'));if(!ok)return;
@@ -96,8 +96,8 @@ const WHEEL=(()=>{const C=['#E5286B','#FFD35C','#2E9C5A','#7B3FE4','#E5286B','#F
 /* Yuu points (PAssion Cares) QR, from the user's paper stamp card */
 const YUU=(SETTINGS.yuuLink||'https://go.gov.sg/passion-onecomm2026').trim();let yuuQR='';
 const alive=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),8000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u+'ok.png?'+Date.now()});
-async function check(){const s=siteBase();if(s.length<2)return;const up=await Promise.all(s.map(alive)),k=up.indexOf(true);if(k>=0&&k!==site){site=k;qr()}}
-setInterval(check,30000);check();
+/* The QR codes always point to the stamp card (main site), even if Cloudflare stops answering.
+   go.gov.sg and the stamp card are what visitors should keep scanning; there is no automatic switch to the GitHub map. */
 function show(id){open=id;document.body.classList.add('open');fill();mark();qr();fitAll();const c=$('#pop');c.style.animation='none';c.offsetWidth;c.style.animation=''}
 function home(){open=null;document.body.classList.remove('open');mark();qr()}
 function setLang(l){lang=l;const f=document.activeElement&&document.activeElement.id;paint();if(f&&$('#'+f))$('#'+f).focus({preventScroll:true})}
