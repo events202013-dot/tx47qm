@@ -58,9 +58,11 @@ jobs:
             sleep 20
             adb exec-out screencap -p > offline.png
       - uses: actions/upload-artifact@v4
-        with: { name: screenshots, path: |
+        with:
+          name: screenshots
+          path: |
             *.png
-            log.txt }
+            log.txt
   release:
     needs: test
     runs-on: ubuntu-latest
