@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebResourceError;
@@ -36,8 +37,8 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowFileAccessFromFileURLs(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setLoadWithOverviewMode(true);
-        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(false);
+        s.setUseWideViewPort(false);
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setTextZoom(100);
@@ -51,6 +52,10 @@ public class MainActivity extends Activity {
             @Override public void onPageFinished(WebView v, String url) {
                 if (url != null && url.startsWith("https://")) liveLoaded = true;
                 hideBars();
+                // make the map fit the screen once the page and the window have their final size
+                for (int ms : new int[]{100, 600, 1500}) handler.postDelayed(() -> v.evaluateJavascript(
+                    "window.dispatchEvent(new Event('resize'));innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio",
+                    r -> Log.i("EventMap", url + " " + r)), ms);
             }
         });
         setContentView(web);

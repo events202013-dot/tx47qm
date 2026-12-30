@@ -49,12 +49,18 @@ jobs:
             adb shell am start -n sg.onecommunity.eventmap/.MainActivity
             sleep 25
             adb exec-out screencap -p > online.png
+            adb shell input tap 951 856
+            sleep 3
+            adb exec-out screencap -p > tapped.png
+            adb logcat -d -s EventMap > log.txt || true
             adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop sg.onecommunity.eventmap
             adb shell am start -n sg.onecommunity.eventmap/.MainActivity
             sleep 20
             adb exec-out screencap -p > offline.png
       - uses: actions/upload-artifact@v4
-        with: { name: screenshots, path: '*.png' }
+        with: { name: screenshots, path: |
+            *.png
+            log.txt }
   release:
     needs: test
     runs-on: ubuntu-latest
@@ -64,6 +70,6 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           tag=app-${{ github.run_number }}
-          gh release create "$tag" EventMapTV/EventMapTV.apk screenshots/online.png screenshots/offline.png \
+          gh release create "$tag" EventMapTV/EventMapTV.apk screenshots/online.png screenshots/tapped.png screenshots/offline.png screenshots/log.txt \
             -R ${{ github.repository }} -t "TV event map app ${{ github.run_number }}" \
             -n "Event Map app for the Huawei IdeaHub B3. Install EventMapTV.apk from a USB stick."
