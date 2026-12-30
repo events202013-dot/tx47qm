@@ -103,7 +103,15 @@ function home(){open=null;document.body.classList.remove('open');mark();qr()}
 function setLang(l){lang=l;const f=document.activeElement&&document.activeElement.id;paint();if(f&&$('#'+f))$('#'+f).focus({preventScroll:true})}
 
 /* ---------- touch, mouse, and TV remote / keyboard ---------- */
-$('#map').addEventListener('click',e=>{const g=e.target.closest('.booth');if(g)g.dataset.id===open?home():show(g.dataset.id);else if(open)home()});
+/* A tap opens a booth. Touch screens such as the IdeaHub answer on the finger lifting (pointerup or touchend),
+   and the click that some screens send after it is then ignored, so one tap never counts twice. */
+const boothAt=el=>{while(el&&el!==document){if(el.classList&&el.classList.contains('booth'))return el;el=el.parentNode}return null};
+let lastTap=0,downAt=null;
+const tapMap=target=>{const g=boothAt(target);if(g)g.dataset.id===open?home():show(g.dataset.id);else if(open)home()};
+$('#map').addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY]});
+$('#map').addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>30)return;lastTap=Date.now();tapMap(document.elementFromPoint(e.clientX,e.clientY)||e.target)});
+if(!window.PointerEvent)$('#map').addEventListener('touchend',e=>{const p=e.changedTouches[0];lastTap=Date.now();tapMap(document.elementFromPoint(p.clientX,p.clientY)||e.target)});
+$('#map').addEventListener('click',e=>{if(Date.now()-lastTap<700)return;tapMap(e.target)});
 $('#back').onclick=()=>{const p=open;home();$('#b-'+p).focus({preventScroll:true})};
 $('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 /* HTML text that must stay inside its box */
