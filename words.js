@@ -21,7 +21,7 @@ const SCREEN = {
         title:'Peta\nAcara', hint:'Tekan mana-mana reruai untuk maklumat lanjut', here:'Anda di sini!', back:'Tutup',
         know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + putaran bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk kad setem digital anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
         stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre', arena:['Arah ke','Arena','@ OTH'], hawker:['Ke Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
-        zones:{ heritage:'Kampung Penemuan Warisan', roots:'Anjung Warisan & Kraftangan', wishes:'Aspirasi Kita, Masa Depan Kita', bloom:'Masa hadapan yang Mekar' }, by:'oleh ' },
+        zones:{ heritage:'Kampung Warisan', roots:'Anjung Warisan & Kraftangan', wishes:'Aspirasi Kita, Masa Depan Kita', bloom:'Masa depan yang Mekar' }, by:'oleh ' },
   ta: { ai:'மொழிபெயர்ப்புகள் AI மூலம் செய்யப்பட்டவை; தவறுகள் இருக்கலாம்.',
         title:'நிகழ்வு\nவரைபடம்', hint:'மேலும் அறிய ஒரு கூடத்தைத் தொடுங்கள்', here:'நீங்கள் இங்கே!', back:'மூடு',
         know:'உங்களுக்குத் தெரியுமா?', scan:'வரைபடத்தைக் கைப்பேசியில் பெற வருடுங்கள்', scanCard:'உங்கள் மின்னிலக்க முத்திரை அட்டையைப் பெற வருடுங்கள்', cardReward:'இலவச Yeo\'s பானம் + அதிர்ஷ்டச் சுழற்சி பெறுங்கள்', stock:'இருப்பு உள்ளவரை மட்டுமே', yuu:'10 {yuu}\nபுள்ளிகளைப்\nபெற\nவருடுங்கள்', scanTo:'மின்னிலக்க முத்திரை அட்டைக்கு வருடுங்கள்', noqr:'பணியாளர்: settings.js கோப்பில் இணைய முகவரியைச் சேர்க்கவும்', source:'ஆதாரம்: ',
@@ -43,14 +43,14 @@ const PHONE = {
         g2:'找离您最近的摊位', g2s:['到了摊位，就点“我到了”。','地图下方会显示离您最近、还没去过的摊位。'],
         same:'您已经在这里。请点另一个摊位。', outside:'请点活动范围内的位置。', swipe:'左右滑动地图，查看更多', whole:'看全图', zoom:'放大', services:'活动服务', more:'更多游戏', list:'所有摊位', arrived:'我到了', near:'离您最近', done:'去过了',
         gps:'用 GPS 定位', gpsWait:'正在定位…', gpsBad:'这里的 GPS 不够准确。请在地图上点您现在的位置。', gpsNo:'无法取得您的位置。请在地图上点您现在的位置。', gpsOk:'GPS 位置，误差约', me:'GPS 位置',
-        getting:'还没到 Our Tampines Hub？', maps:'用 Google 地图导航', sign:'扫一扫，找路去下一个摊位' },
+        getting:'还没到淡滨尼天地？', maps:'用 Google 地图导航', sign:'扫一扫，找路去下一个摊位' },
   ms: { you:'Anda berada di', go:'Pergi ke', big:'Paparan Peta Utama', spot:'Lokasi saya di peta', tapMap:'Sentuh peta', tapYou:'Sentuh peta di tempat anda berada', tapGo:'Sekarang, tekan reruai yang ingin anda kunjungi', ready:'Ikut titik-titik merah jambu',
         take:'Bawa saya ke sana', imHere:'Saya di sini', showWay:'Lihat laluan', change:'Tekan untuk Tukar', choose:'Sentuh untuk pilih', nowMap:'Sentuh peta sekarang', none:'Belum dipilih', hello:'Selamat datang', instr:'Jom Mulakan Misi!', g0:'Ayuh terokai Zon Pameran!', g0s:'Setiap zon mempunyai warna sendiri di peta.', zoneText:{ heritage:'Tampines dalam Lensa & Permainan Zaman Kanak-kanak', roots:'Kraf Kreatif: Lencana, Rangoli & Ketupat', wishes:'Kongsi hajat anda untuk masa depan', bloom:'Dunia Robot, Aneka Permainan & Reruai Foto AI' }, help:'Cara guna', next:'Seterusnya', skip:'Langkau', prev:'Kembali', begin:'Buka peta',
-        g1:'Cari arah anda', g1s:['Sentuh “Anda di”, kemudian sentuh tempat anda di peta.','Sentuh gerai untuk membaca tentangnya, kemudian sentuh “Bawa saya ke sana”.','Ikut titik-titik merah jambu untuk ke sana.'],
-        g2:'Cari gerai berdekatan', g2s:['Sentuh “Saya sudah sampai” apabila tiba di gerai.','Gerai berdekatan yang belum dilawati akan muncul di bawah peta.'],
-        same:'Anda sudah di sini. Sentuh gerai lain.', outside:'Sila sentuh di dalam kawasan acara.', swipe:'Gerak ke kiri atau kanan untuk melihat lebih banyak lokasi', whole:'Peta Penuh', zoom:'Zum masuk', services:'Khidmat acara', more:'Lagi Permainan Menanti!', list:'Semua gerai', arrived:'Saya sudah sampai', near:'Paling Dekat dengan Anda', done:'Sudah dilawati',
+        g1:'Cari arah anda', g1s:['Sentuh “Anda di”, kemudian sentuh tempat anda di peta.','Sentuh reruai untuk membaca tentangnya, kemudian sentuh “Bawa saya ke sana”.','Ikut titik-titik merah jambu untuk ke sana.'],
+        g2:'Cari reruai berdekatan', g2s:['Sentuh “Saya sudah sampai” apabila tiba di reruai.','Reruai berdekatan yang belum dilawati akan muncul di bawah peta.'],
+        same:'Anda sudah di sini. Sentuh reruai lain.', outside:'Sila sentuh di dalam kawasan acara.', swipe:'Gerak ke kiri atau kanan untuk melihat lebih banyak lokasi', whole:'Peta Penuh', zoom:'Zum masuk', services:'Khidmat acara', more:'Lagi Permainan Menanti!', list:'Semua reruai', arrived:'Saya sudah sampai', near:'Paling Dekat dengan Anda', done:'Sudah dilawati',
         gps:'Cari saya dengan GPS', gpsWait:'Mencari lokasi anda…', gpsBad:'GPS tidak cukup tepat di sini. Sentuh peta di tempat anda berada.', gpsNo:'Lokasi anda tidak dapat dikesan. Sentuh peta di tempat anda berada.', gpsOk:'Kedudukan GPS, tepat kira-kira', me:'Kedudukan GPS',
-        getting:'Belum sampai di Our Tampines Hub?', maps:'Gunakan Google Maps', sign:'Imbas di sini untuk ke gerai seterusnya' },
+        getting:'Belum sampai di Our Tampines Hub?', maps:'Gunakan Google Maps', sign:'Imbas di sini untuk ke reruai seterusnya' },
   ta: { you:'உங்கள் இடம்', go:'செல்லுமிடம்', big:'பெரிய வரைபடத் திரை', spot:'வரைபடத்தில் என் இடம்', tapMap:'வரைபடத்தைத் தொடுங்கள்', tapYou:'நீங்கள் இருக்கும் இடத்தை வரைபடத்தில் தொடுங்கள்', tapGo:'இப்போது செல்ல விரும்பும் கூடத்தைத் தொடுங்கள்', ready:'இளஞ்சிவப்புப் புள்ளிகளைப் பின்தொடருங்கள்',
         take:'வழி காட்டு', imHere:'நான் இங்கே', showWay:'வழியைக் காண்க', change:'மாற்றத் தொடுங்கள்', choose:'தொட்டுத் தேர்வு செய்க', nowMap:'வரைபடத்தைத் தொடுங்கள்', none:'இன்னும் இல்லை', hello:'அன்புடன் வரவேற்கிறோம்', instr:'வழிமுறைகள்', g0:'எங்கள் பகுதிகள்', g0s:'வரைபடத்தில் ஒவ்வொரு பகுதிக்கும் தனி நிறம் உண்டு.', zoneText:{ heritage:'தெம்பனிஸ் படங்கள், சிறுவயது விளையாட்டுகள்', roots:'சின்னம், ரங்கோலி, கெத்துப்பாட் கைவினை', wishes:'எதிர்காலத்திற்கான உங்கள் விருப்பம்', bloom:'ரோபோக்கள், விளையாட்டுகள், AI புகைப்படம்' }, help:'பயன்படுத்தும் முறை', next:'அடுத்து', skip:'தவிர்', prev:'பின்செல்', begin:'வரைபடத்தைத் திற',
         g1:'வழியைக் கண்டறியுங்கள்', g1s:['“உங்கள் இடம்” தொட்டு, வரைபடத்தில் நீங்கள் இருக்கும் இடத்தைத் தொடுங்கள்.','ஒரு கூடத்தைத் தொட்டு விவரம் படியுங்கள், பிறகு “வழி காட்டு” தொடுங்கள்.','இளஞ்சிவப்புப் புள்ளிகளைப் பின்தொடருங்கள்.'],
@@ -74,7 +74,7 @@ const BOOTHS = {
   register: {
     en:{ name:'Information & Registration', label:'Information\n& Registration', about:'Start here! Register for the event before you explore the booths. Have a question? Our crew is here to help.' },
     zh:{ name:'咨询与登记处', label:'咨询与\n登记处', about:'从这里开始！请先登记，再去逛各个摊位。有问题吗？工作人员很乐意为您解答。' },
-    ms:{ name:'Maklumat & Pendaftaran', label:'Maklumat &\nPendaftaran', about:'Mula di sini! Daftar dahulu sebelum meneroka gerai-gerai. Ada soalan? Petugas kami sedia membantu.' },
+    ms:{ name:'Maklumat & Pendaftaran', label:'Maklumat &\nPendaftaran', about:'Mula di sini! Daftar dahulu sebelum meneroka reruai-reruai. Ada soalan? Petugas kami sedia membantu.' },
     ta:{ name:'தகவல் & பதிவு', label:'தகவல் &\nபதிவு', about:'இங்கிருந்து தொடங்குங்கள்! கூடங்களைச் சுற்றிப் பார்ப்பதற்கு முன் பதிவு செய்யுங்கள். கேள்வி உள்ளதா? எங்கள் பணியாளர்கள் உதவுவார்கள்.' } },
   info: {
     en:{ name:'Information Booth', label:'Information', about:'Have a question? Our crew is here to help you find your way.' },
@@ -177,7 +177,7 @@ const BOOTHS = {
   photo: {
     en:{ name:'AI Photobooth', label:'AI\nPhotobooth', sub:'Dress Up Through Time', by:'eltov', about:'Dress up through time at our interactive photo booth, and see how AI transforms your photo.' },
     zh:{ name:'AI 照相亭', label:'AI\n照相亭', sub:'穿越时空变装', by:'eltov', about:'在互动照相亭里穿越时空变装，看看人工智能如何为您的照片变身。' },
-    ms:{ name:'Studio Foto AI', label:'Studio\nFoto AI', about:'Bergaya merentas zaman di gerai foto interaktif kami dan lihat bagaimana AI mengubah foto anda.', sub:'Bergaya Merentas Zaman', by:'eltov' },
+    ms:{ name:'Studio Foto AI', label:'Studio\nFoto AI', about:'Bergaya merentas zaman di reruai foto interaktif kami dan lihat bagaimana AI mengubah foto anda.', sub:'Bergaya Merentas Zaman', by:'eltov' },
     ta:{ name:'AI புகைப்படக் கூடம்', label:'AI\nபுகைப்படக்\nகூடம்', about:'எங்கள் ஊடாடும் புகைப்படக் கூடத்தில் பல காலத்து உடைகளில் தோன்றி, AI உங்கள் புகைப்படத்தை எப்படி மாற்றுகிறது என்று பாருங்கள்.', sub:'காலங்களைக் கடந்த உடையலங்காரம்', by:'eltov' } },
 
   foosball: {
