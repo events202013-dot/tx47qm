@@ -3,3 +3,5 @@
 wrangler.jsonc
 node_modules
 .wrangler
+android
+.github
