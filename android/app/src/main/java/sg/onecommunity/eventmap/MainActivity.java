@@ -52,10 +52,8 @@ public class MainActivity extends Activity {
             @Override public void onPageFinished(WebView v, String url) {
                 if (url != null && url.startsWith("https://")) liveLoaded = true;
                 hideBars();
-                // make the map fit the screen once the page and the window have their final size
-                for (int ms : new int[]{100, 600, 1500}) handler.postDelayed(() -> v.evaluateJavascript(
-                    "window.dispatchEvent(new Event('resize'));innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio",
-                    r -> Log.i("EventMap", url + " " + r)), ms);
+                // tell the page the real screen size, so the map fits the whole screen
+                for (int ms : new int[]{100, 600, 1500, 4000}) handler.postDelayed(() -> sendSize(url), ms);
             }
         });
         setContentView(web);
@@ -63,6 +61,17 @@ public class MainActivity extends Activity {
         web.loadUrl(LIVE);
         handler.postDelayed(() -> { if (!liveLoaded) useBuiltIn(); }, 10000);
     }
+
+    void sendSize(String url) {
+        float d = getResources().getDisplayMetrics().density;
+        int w = Math.round(web.getWidth() / d), h = Math.round(web.getHeight() / d);
+        if (w < 10 || h < 10) return;
+        web.evaluateJavascript("window.APP_W=" + w + ";window.APP_H=" + h
+            + ";window.dispatchEvent(new Event('resize'));APP_W+'x'+APP_H+' inner '+innerWidth+'x'+innerHeight",
+            r -> Log.i("EventMap", url + " " + r));
+    }
+
+    @Override protected void onResume() { super.onResume(); handler.postDelayed(() -> sendSize(web.getUrl()), 300); }
 
     void useBuiltIn() {
         if (usingBuiltIn) return;

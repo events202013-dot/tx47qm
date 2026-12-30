@@ -133,7 +133,8 @@ for(const t of['contextmenu','dragstart','selectstart'])addEventListener(t,e=>e.
 let last=Date.now();
 setInterval(()=>{if(Date.now()-last>SETTINGS.resetAfterSeconds*1000&&(open||lang!==SETTINGS.startLanguage)){if(document.activeElement)document.activeElement.blur();open=null;lang=SETTINGS.startLanguage;paint()}},2000);
 
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#tv').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+/* APP_W and APP_H are the screen size that the Android app (for the IdeaHub) passes in, because its built-in browser can report a wrong size */
+function fit(){const W=window.APP_W||innerWidth,H=window.APP_H||innerHeight,k=Math.min(W/1920,H/1080);$('#tv').style.transform=`translate(${(W-1920*k)/2}px,${(H-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',fit);fit();paint();
 whenFonts();needFonts(true);
 $('#hh').innerHTML=HAND;
